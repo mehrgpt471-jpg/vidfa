@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07090f">
+<title>پخش ویدیو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" onerror="var s=document.createElement('script');s.src='./hls.min.js';document.head.appendChild(s)"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#10151a;--bg2:#141a20;--surface:rgba(31,41,51,.92);--surface-solid:#1f2933;--surface-hover:#27333f;
+  --line:rgba(255,255,255,.07);--line-strong:rgba(255,255,255,.14);
+  --txt:#f5f7fa;--txt-soft:#cbd2d9;--mut:#7b8794;
+  --gold:#cc0124;--gold2:#fd4141;--gold-glow:rgba(204,1,36,.28);
+  --danger:#ff5d73;--ok:#36d399;--radius-xl:22px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--txt);font-family:'Vazirmatn',Tahoma,system-ui,-apple-system,sans-serif;background:#10151a;min-height:100vh;line-height:1.65;overflow-x:hidden}
+button,input{font-family:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px 90px}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 10px;background:rgba(16,21,26,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;color:var(--txt);flex-shrink:0}
+.brand-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#cc0124,#fd4141);color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px var(--gold-glow)}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand h1{font-size:17px;font-weight:800;margin:0}
+.brand-sub{font-size:11px;color:var(--mut);font-weight:500}
+#f{flex:1;min-width:240px;display:flex;align-items:center;gap:6px;background:#1f2933;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:4px 6px}
+.search-ic{color:var(--mut);display:grid;place-items:center;padding:0 6px}
+#q{flex:1;min-width:0;border:0;background:transparent;color:var(--txt);font-size:14.5px;padding:8px 2px;outline:none}
+#q::placeholder{color:#667591}
+.clear-btn{display:none;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--txt-soft);cursor:pointer;place-items:center}
+.clear-btn.show{display:grid}
+.link-pill{display:none;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(54,211,153,.15);color:var(--ok);border:1px solid rgba(54,211,153,.3);white-space:nowrap}
+.link-pill.show{display:inline-flex;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;min-height:40px;border:0;border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:700;background:#cc0124;color:#fff;white-space:nowrap}
+.btn-sm{min-height:36px;padding:7px 14px;font-size:13px}
+.q,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;min-height:38px;border-radius:10px;cursor:pointer;background:rgba(255,255,255,.05);color:var(--txt-soft);border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap}
+.q.on{background:#cc0124;color:#fff;border-color:#cc0124;font-weight:800}
+.tabs-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 18px}
+.tabs{display:inline-flex;gap:6px;padding:5px;background:rgba(31,41,51,.75);border:1px solid var(--line);border-radius:14px}
+.tab-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab-btn.active{background:#cc0124;color:#fff}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 14px}
+.sec-title-wrap{display:flex;align-items:center;gap:10px}
+.sec-title-wrap h2{font-size:18px;font-weight:800;margin:0;border-right:4px solid #cc0124;padding-right:10px}
+.count-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--mut);border:1px solid var(--line)}
+#msg{color:var(--mut);font-size:14px;margin:0 2px 10px}
+.empty-box{grid-column:1/-1;text-align:center;padding:48px 20px;background:rgba(31,41,51,.45);border:1px dashed var(--line-strong);border-radius:16px;color:var(--mut)}
+.empty-box strong{display:block;color:var(--txt);font-size:16px;margin-bottom:6px}
+.hero{position:relative;border-radius:16px;overflow:hidden;margin:14px 0 22px;aspect-ratio:16/7;background:#1f2933;cursor:pointer}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .hero-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(16,21,26,.95) 8%,rgba(16,21,26,.25) 55%,transparent)}
+.hero .hero-info{position:absolute;bottom:0;right:0;left:0;padding:22px}
+.hero .hero-tag{display:inline-block;background:#cc0124;color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:6px;margin-bottom:10px}
+.hero h2{margin:0;font-size:clamp(18px,3.4vw,30px);line-height:1.5;color:#fff}
+.hero .hero-chan{color:#cbd2d9;font-size:14px;margin-top:6px}
+.hero .hero-play{display:inline-flex;align-items:center;gap:8px;background:#cc0124;color:#fff;font-weight:800;border:none;border-radius:10px;padding:10px 20px;margin-top:14px;font-size:15px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding-bottom:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.hero{aspect-ratio:16/10}}
+.card{display:flex;flex-direction:column;background:#1f2933;border:1px solid rgba(255,255,255,.06);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .18s}
+.card:hover{transform:translateY(-3px)}
+.thumb-wrap{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#0f1422}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-grad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(7,9,15,.72) 100%);pointer-events:none}
+.play-fab{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(204,1,36,.92);color:#fff;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.card:hover .play-fab{opacity:1}
+.dur-badge{position:absolute;left:8px;bottom:8px;padding:2px 7px;border-radius:6px;background:rgba(16,21,26,.85);color:#fff;font-size:11.5px;font-weight:700;direction:ltr}
+.card-body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .t{font-size:13.5px;font-weight:700;line-height:1.55;color:var(--txt);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .m{margin-top:auto;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skel{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface-solid)}
+.skel-img{aspect-ratio:16/9;background:linear-gradient(110deg,#121827 35%,#1d2740 50%,#121827 65%);background-size:200% 100%;animation:shim 1.3s infinite}
+.skel-b{padding:12px}.skel-l{height:12px;border-radius:6px;margin-bottom:8px;background:#263242}.skel-l.short{width:60%;margin-bottom:0}
+@keyframes shim{to{background-position:-200% 0}}
+.watch-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fd4141;font-size:14px;font-weight:700;cursor:pointer}
+.watch-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.watch-layout.theater{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1020px){.watch-layout{grid-template-columns:minmax(0,1fr)}}
+.player-shell{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line-strong);aspect-ratio:16/9}
+video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
+.prep-overlay{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(7,9,15,.85);backdrop-filter:blur(10px);padding:24px;text-align:center}
+.prep-overlay.show{display:flex}
+.spinner{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:#fd4141;animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prog-track{width:min(280px,80%);height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#cc0124,#fd4141);transition:width .35s ease}
+.watch-meta{margin-top:14px;padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+#wt{font-size:18px;font-weight:800;line-height:1.65;margin:0 0 10px}
+.meta-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:13px}
+#wmsg{color:#ffd970;font-size:13.5px;font-weight:600;margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.w-chan{color:var(--txt-soft);font-size:13.5px;font-weight:600}
+.upnext{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.upnext-head{font-size:14px;font-weight:800;margin:0 4px 12px}
+.upnext-list{display:flex;flex-direction:column;gap:10px;max-height:620px;overflow-y:auto}
+.up-item{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;padding:6px;border-radius:11px;cursor:pointer;border:1px solid transparent}
+.up-item:hover{background:rgba(255,255,255,.06)}
+.up-item.playing{background:rgba(204,1,36,.15);border-color:rgba(253,65,65,.4)}
+.up-thumb{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0e1320}
+.up-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.up-title{font-size:12.5px;font-weight:700;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.up-sub{font-size:11.5px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(20px);z-index:70;padding:10px 16px;border-radius:12px;background:rgba(18,24,39,.95);border:1px solid var(--line-strong);color:#fff;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.bottom-nav{position:fixed;bottom:0;right:0;left:0;z-index:60;background:rgba(16,21,26,.97);border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.bottom-nav button{background:none;border:none;color:#cbd2d9;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.bottom-nav button.on{color:#fd4141}
+.site-footer{margin-top:36px;padding:22px 4px;border-top:1px solid rgba(255,255,255,.07);color:#7b8794;font-size:13px;text-align:center}
+@media(max-width:760px){#f{order:3;flex-basis:100%}.brand-sub{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="home">
+    <header class="topbar">
+      <div class="brand" onclick="loadTrend(1)">
+        <div class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg></div>
+        <div class="brand-text"><h1>پخش ویدیو</h1><span class="brand-sub">تماشای سریع و بدون محدودیت</span></div>
+      </div>
+      <form id="f">
+        <span class="search-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+        <input id="q" placeholder="جستجوی ویدیو یا چسباندن لینک یوتیوب…" autocomplete="off">
+        <span id="linkPill" class="link-pill">لینک آماده پخش</span>
+        <button type="button" id="clearQ" class="clear-btn">✕</button>
+        <button type="submit" class="btn btn-sm">جستجو</button>
+      </form>
+    </header>
+
+    <div id="hero" class="hero" style="display:none"></div>
+    <div class="tabs-wrap">
+      <div class="tabs">
+        <button id="tabFa" class="tab-btn active" onclick="loadTrend(1)">ترند ایرانی</button>
+        <button id="tabGl" class="tab-btn" onclick="loadTrend(0)">ترند جهانی</button>
+      </div>
+    </div>
+    <div class="sec-head">
+      <div class="sec-title-wrap"><h2 id="gh">ترند ایرانی</h2></div>
+      <span id="countBadge" class="count-badge" style="display:none"></span>
+    </div>
+    <div id="msg"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div id="watch" style="display:none">
+    <div class="watch-top">
+      <button class="back" onclick="goHome()">← برگشت به لیست</button>
+      <button id="theaterBtn" class="btn-ghost btn-sm" onclick="toggleTheater()">حالت سینما</button>
+    </div>
+
+    <div id="watchLayout" class="watch-layout">
+      <div>
+        <div class="player-shell">
+          <video id="v" playsinline webkit-playsinline controls autoplay preload="metadata"></video>
+          <audio id="au2" preload="auto"></audio>
+          <div id="prepOverlay" class="prep-overlay">
+            <div class="spinner"></div>
+            <div id="prepText" style="font-size:14.5px;font-weight:700;color:var(--txt)">در حال آماده‌سازی ویدیو…</div>
+            <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+          </div>
+        </div>
+        <div class="watch-meta">
+          <h1 id="wt"></h1>
+          <div id="wmsg"></div>
+          <div class="meta-bar">
+            <div class="w-chan" id="wchan"></div>
+            <div class="row" id="qRow">
+              <span>کیفیت پخش:</span>
+              <button class="q on" data-q="360">۳۶۰p سریع</button>
+              <button class="q" data-q="720">۷۲۰p</button>
+              <button class="q" data-q="1080">۱۰۸۰p</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="upnext" id="upnextWrap" style="display:none">
+        <div class="upnext-head">ویدیوهای بعدی</div>
+        <div class="upnext-list" id="upnextList"></div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">ویدفا — تماشای ویدیو بدون محدودیت</footer>
+<nav class="bottom-nav">
+  <button class="on" onclick="goHome();loadTrend(1)"><span>خانه</span></button>
+  <button onclick="goHome();loadTrend(1)"><span>ترند ایرانی</span></button>
+  <button onclick="goHome();loadTrend(0)"><span>ترند جهانی</span></button>
+  <button onclick="goHome();document.getElementById('q').focus()"><span>جستجو</span></button>
+</nav>
+<div id="toast" class="toast"></div>
+
+<script>
+// آدرس پل رایگان شما (به‌صورت پیش‌فرض روی Supabase فعلی شما تنظیم شده)
+// اگر Cloudflare Worker یا Deno Deploy ساختید، فقط همین یک خط را عوض کنید (یا ?bridge=https://... بدهید):
+const DEFAULT_BRIDGE = 'https://ezaatqpzcjipxfofqpjm.supabase.co/functions/v1/stream';
+const SUPA_THUMB = 'https://ezaatqpzcjipxfofqpjm.supabase.co/functions/v1/thumb?id=';
+
+const urlParams = new URLSearchParams(location.search);
+if (urlParams.get('bridge')) {
+  try { localStorage.setItem('vidfa_bridge', urlParams.get('bridge').replace(/\/+$/, '')); } catch (_) {}
+}
+const BRIDGE = (urlParams.get('bridge') || (function(){ try { return localStorage.getItem('vidfa_bridge') || ''; } catch (_) { return ''; } })() || DEFAULT_BRIDGE).replace(/\/+$/, '');
+
+// تمام درخواست‌ها از طریق پل (BRIDGE) عبور می‌کنند تا روی گوشی در ایران بدون VPN کار کنند
+const viaBridge = (targetUrl) => BRIDGE + '?u=' + encodeURIComponent(targetUrl);
+
+const PIPED_APIS = [
+  'https://api.piped.private.coffee',
+  'https://pipedapi.ducks.party',
+];
+const INV_APIS = [
+  'https://yt.chocolatemoo53.com',
+];
+
+let cur = null, curTitle = '', curChannel = '', curQ = '360';
+let lastItems = [], toastTimer = null;
+let syncTimer = null, activeHls = null, playToken = 0, activeAbort = null;
+let cachedPiped = { id: null, data: null };
+
+const $ = id => document.getElementById(id);
+const faNum = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+function dur(s) {
+  if (!s || s < 0) return '';
+  s = +s;
+  const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, x = s % 60 | 0;
+  return (h ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0');
+}
+function vidFrom(t) {
+  const m = String(t || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,20})/);
+  return m ? m[1] : null;
+}
+function thumbUrl(id) { return SUPA_THUMB + id; }
+function thumbFallback(id) { return viaBridge('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'); }
+function showToast(text) {
+  const t = $('toast'); t.textContent = text; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function setOverlay(show, text, pct) {
+  const ov = $('prepOverlay'); if (!ov) return;
+  ov.classList.toggle('show', Boolean(show));
+  if (text && $('prepText')) $('prepText').textContent = text;
+  if (typeof pct === 'number' && $('progFill')) $('progFill').style.width = pct + '%';
+}
+function showSkeletons(n = 8) {
+  $('countBadge').style.display = 'none';
+  $('grid').innerHTML = Array.from({ length: n }, () =>
+    '<div class="skel"><div class="skel-img"></div><div class="skel-b"><div class="skel-l"></div><div class="skel-l short"></div></div></div>'
+  ).join('');
+}
+
+async function fetchJson(targetUrl, timeoutMs = 15000, parentSignal) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  const onAbort = () => ctrl.abort();
+  if (parentSignal) {
+    if (parentSignal.aborted) { clearTimeout(timer); throw new Error('aborted'); }
+    parentSignal.addEventListener('abort', onAbort, { once: true });
+  }
+  try {
+    const r = await fetch(viaBridge(targetUrl), { signal: ctrl.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally {
+    clearTimeout(timer);
+    if (parentSignal) parentSignal.removeEventListener('abort', onAbort);
+  }
+}
+
+function mapPipedItems(list) {
+  return (list || [])
+    .filter(x => x && x.url && x.url.includes('v='))
+    .map(x => ({ id: vidFrom(x.url), title: x.title || '', channel: x.uploaderName || x.uploader || '', duration: x.duration > 0 ? x.duration : 0 }))
+    .filter(x => x.id);
+}
+function mapInvItems(list) {
+  return (list || []).filter(x => x && x.videoId).map(x => ({ id: x.videoId, title: x.title || '', channel: x.author || '', duration: x.lengthSeconds || 0 }));
+}
+
+async function searchVideos(q) {
+  for (const api of PIPED_APIS) {
+    try {
+      const raw = await fetchJson(api + '/search?q=' + encodeURIComponent(q) + '&filter=videos', 12000);
+      const items = mapPipedItems(raw.items || raw);
+      if (items.length) return items;
+    } catch (_) {}
+  }
+  for (const inv of INV_APIS) {
+    try {
+      const raw = await fetchJson(inv + '/api/v1/search?type=video&q=' + encodeURIComponent(q), 12000);
+      const items = mapInvItems(raw);
+      if (items.length) return items;
+    } catch (_) {}
+  }
+  return [];
+}
+
+$('q').addEventListener('input', () => {
+  const val = $('q').value.trim();
+  $('clearQ').classList.toggle('show', val.length > 0);
+  $('linkPill').classList.toggle('show', Boolean(vidFrom(val)));
+});
+$('clearQ').onclick = () => { $('q').value = ''; $('clearQ').classList.remove('show'); $('linkPill').classList.remove('show'); $('q').focus(); };
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const q = $('q').value.trim();
+  if (!q) return;
+  const id = vidFrom(q);
+  if (id) return play(id, '', '');
+  $('gh').textContent = 'نتایج جستجو: ' + q;
+  $('msg').textContent = '';
+  showSkeletons(8);
+  try {
+    const d = await searchVideos(q);
+    if (!d.length) $('grid').innerHTML = '<div class="empty-box"><strong>چیزی پیدا نشد</strong>عبارت دیگری امتحان کن.</div>';
+    else render(d);
+  } catch (_) { $('grid').innerHTML = ''; $('msg').textContent = 'خطا در جستجو؛ دوباره تلاش کن.'; }
+};
+
+function render(d) {
+  lastItems = d || [];
+  $('grid').innerHTML = '';
+  if (lastItems.length) { $('countBadge').textContent = faNum(lastItems.length) + ' ویدیو'; $('countBadge').style.display = ''; }
+  else $('countBadge').style.display = 'none';
+  const hero = $('hero');
+  if (hero && lastItems.length) {
+    const h = lastItems[0];
+    hero.style.display = '';
+    hero.innerHTML = '<img referrerpolicy="no-referrer" src="' + thumbUrl(h.id) + '" onerror="this.onerror=null;this.src=\'' + thumbFallback(h.id) + '\'">' +
+      '<div class="hero-grad"></div><div class="hero-info"><span class="hero-tag">پیشنهاد امروز</span><h2></h2><div class="hero-chan"></div><button class="hero-play">▶ تماشا کن</button></div>';
+    hero.querySelector('h2').textContent = h.title || '';
+    hero.querySelector('.hero-chan').textContent = h.channel || '';
+    hero.onclick = () => play(h.id, h.title, h.channel || '');
+  } else if (hero) hero.style.display = 'none';
+
+  lastItems.forEach(it => {
+    const c = document.createElement('div');
+    c.className = 'card';
+    const dStr = dur(it.duration);
+    c.innerHTML =
+      '<div class="thumb-wrap"><img loading="lazy" referrerpolicy="no-referrer" src="' + thumbUrl(it.id) + '" onerror="this.onerror=null;this.src=\'' + thumbFallback(it.id) + '\'" alt="">' +
+      '<div class="thumb-grad"></div><div class="play-fab"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg></div>' +
+      (dStr ? '<span class="dur-badge">' + dStr + '</span>' : '') + '</div>' +
+      '<div class="card-body"><div class="t"></div><div class="m"></div></div>';
+    c.querySelector('.t').textContent = it.title || 'بدون عنوان';
+    c.querySelector('.m').textContent = (it.channel || 'ویدیو') + (dStr ? ' • ' + dStr : '');
+    c.onclick = () => play(it.id, it.title, it.channel || '');
+    $('grid').appendChild(c);
+  });
+}
+
+function renderUpNext(currentId) {
+  const wrap = $('upnextWrap'), list = $('upnextList');
+  const items = lastItems.filter(x => x && x.id).slice(0, 14);
+  if (items.length <= 1) { wrap.style.display = 'none'; return; }
+  wrap.style.display = ''; list.innerHTML = '';
+  items.forEach(it => {
+    const row = document.createElement('div');
+    row.className = 'up-item' + (it.id === currentId ? ' playing' : '');
+    const dStr = dur(it.duration);
+    row.innerHTML = '<div class="up-thumb"><img loading="lazy" referrerpolicy="no-referrer" src="' + thumbUrl(it.id) + '" alt=""></div><div><div class="up-title"></div><div class="up-sub"></div></div>';
+    row.querySelector('.up-title').textContent = it.title || 'بدون عنوان';
+    row.querySelector('.up-sub').textContent = (it.channel || '') + (dStr ? ' • ' + dStr : '');
+    row.onclick = () => play(it.id, it.title, it.channel || '');
+    list.appendChild(row);
+  });
+}
+
+async function faTrend() {
+  const qs = ['موزیک ویدیو جدید ایرانی', 'اخبار ایران', 'طنز ایرانی', 'فوتبال ایران'];
+  const lists = await Promise.all(qs.map(q => searchVideos(q).catch(() => [])));
+  const out = [], seen = new Set();
+  for (let i = 0; i < 8; i++) for (const l of lists) {
+    const x = l[i];
+    if (x && !seen.has(x.id)) { seen.add(x.id); out.push(x); }
+  }
+  return out.slice(0, 24);
+}
+async function globalTrend() {
+  for (const api of PIPED_APIS) {
+    try {
+      const raw = await fetchJson(api + '/trending?region=US', 12000);
+      const items = mapPipedItems(raw);
+      if (items.length) return items;
+    } catch (_) {}
+  }
+  return [];
+}
+function loadTrend(fa) {
+  $('tabFa').classList.toggle('active', Boolean(fa));
+  $('tabGl').classList.toggle('active', !fa);
+  $('gh').textContent = fa ? 'ترند ایرانی' : 'ترند جهانی';
+  $('msg').textContent = '';
+  showSkeletons(8);
+  (fa ? faTrend() : globalTrend())
+    .then(d => {
+      if (d.length) render(d);
+      else $('grid').innerHTML = '<div class="empty-box"><strong>فعلاً ویدیویی دریافت نشد</strong>چند لحظه بعد دوباره امتحان کن.</div>';
+    })
+    .catch(() => { $('grid').innerHTML = ''; $('msg').textContent = 'دریافت لیست انجام نشد؛ دوباره تلاش کن.'; });
+}
+
+function stopPlayback() {
+  if (activeAbort) { try { activeAbort.abort(); } catch (_) {} activeAbort = null; }
+  clearInterval(syncTimer); syncTimer = null;
+  if (activeHls) { try { activeHls.destroy(); } catch (_) {} activeHls = null; }
+  const v = $('v'), a = $('au2');
+  if (v) {
+    v.onloadedmetadata = v.oncanplay = v.onerror = v.onplay = v.onpause = v.onseeking = v.onratechange = v.onvolumechange = v.onwaiting = v.onplaying = null;
+    v.pause(); v.removeAttribute('src'); v.load();
+  }
+  if (a) { a.onerror = null; a.pause(); a.removeAttribute('src'); a.load(); }
+}
+
+function setupAudioSync(v, a) {
+  const sync = () => { if (a.src && Math.abs(a.currentTime - v.currentTime) > 0.35) { try { a.currentTime = v.currentTime; } catch (_) {} } };
+  v.onplay = () => { sync(); a.play().catch(() => {}); };
+  v.onpause = () => a.pause();
+  v.onseeking = () => { try { a.currentTime = v.currentTime; } catch (_) {} };
+  v.onwaiting = () => a.pause();
+  v.onplaying = () => { sync(); a.play().catch(() => {}); };
+  v.onratechange = () => { a.playbackRate = v.playbackRate; };
+  v.onvolumechange = () => { a.muted = v.muted; a.volume = v.volume; };
+  a.muted = v.muted; a.volume = v.volume;
+  clearInterval(syncTimer);
+  syncTimer = setInterval(() => { if (!v.paused && !v.seeking && a.src) sync(); }, 1500);
+}
+
+const parseQ = qStr => { const m = String(qStr || '').match(/(\d{3,4})p/i); return m ? parseInt(m[1], 10) : 0; };
+
+function buildCandidates(d, targetQ) {
+  const out = [];
+  const want = parseInt(targetQ, 10) || 360;
+  const vs = Array.isArray(d.videoStreams) ? d.videoStreams : [];
+  const aus = Array.isArray(d.audioStreams) ? d.audioStreams : [];
+  const bestAudio =
+    aus.filter(x => (x.mimeType || '').includes('mp4')).sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))[0] ||
+    aus.sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))[0];
+
+  const muxed = vs
+    .filter(s => !s.videoOnly && s.url && s.quality !== 'LBRY' && (s.mimeType || '').includes('mp4'))
+    .sort((a, b) => Math.abs(parseQ(a.quality) - want) - Math.abs(parseQ(b.quality) - want));
+
+  const adaptive = vs
+    .filter(s => s.videoOnly && s.url && (s.mimeType || '').includes('mp4'))
+    .sort((a, b) => Math.abs(parseQ(a.quality) - want) - Math.abs(parseQ(b.quality) - want));
+
+  if (want >= 720) {
+    if (d.hls) out.push({ type: 'hls', url: viaBridge(d.hls), label: 'HLS' });
+    if (adaptive.length && bestAudio && bestAudio.url) {
+      out.push({ type: 'adaptive', url: viaBridge(adaptive[0].url), audioUrl: viaBridge(bestAudio.url), label: adaptive[0].quality || (want + 'p') });
+    }
+  }
+  for (const s of muxed) {
+    out.push({ type: 'mp4', url: viaBridge(s.url), label: s.quality || 'MP4' });
+  }
+  if (want < 720 && d.hls) out.push({ type: 'hls', url: viaBridge(d.hls), label: 'HLS' });
+  if (want < 720 && adaptive.length && bestAudio && bestAudio.url) {
+    out.push({ type: 'adaptive', url: viaBridge(adaptive[0].url), audioUrl: viaBridge(bestAudio.url), label: adaptive[0].quality || 'MP4' });
+  }
+  const lbryMp4 = vs.find(s => !s.videoOnly && s.url && s.quality === 'LBRY' && (s.mimeType || '').includes('mp4'));
+  if (lbryMp4) out.push({ type: 'mp4', url: viaBridge(lbryMp4.url), label: 'LBRY MP4' });
+  const lbryHls = vs.find(s => s.url && (s.mimeType || '').includes('mpegurl'));
+  if (lbryHls) out.push({ type: 'hls', url: viaBridge(lbryHls.url), label: 'LBRY HLS' });
+
+  return out;
+}
+
+function attachMedia(c, v, a, token, startTime) {
+  return new Promise(resolve => {
+    if (token !== playToken) return resolve(false);
+    clearInterval(syncTimer); syncTimer = null;
+    if (activeHls) { try { activeHls.destroy(); } catch (_) {} activeHls = null; }
+    v.pause(); v.removeAttribute('src'); v.load();
+    a.pause(); a.removeAttribute('src'); a.load();
+
+    let done = false;
+    const timer = setTimeout(() => fin(false), 20000);
+    const fin = ok => {
+      if (done) return;
+      done = true; clearTimeout(timer);
+      v.onloadedmetadata = v.oncanplay = v.onerror = null;
+      if (!ok && activeHls) { try { activeHls.destroy(); } catch (_) {} activeHls = null; }
+      resolve(ok && token === playToken);
+    };
+    const onReady = () => {
+      if (startTime > 1 && Number.isFinite(v.duration) && startTime < v.duration - 1) {
+        try { v.currentTime = startTime; } catch (_) {}
+      }
+      if (c.type === 'adaptive' && c.audioUrl) { a.src = c.audioUrl; a.load(); setupAudioSync(v, a); }
+      fin(true);
+    };
+    v.onloadedmetadata = onReady;
+    v.oncanplay = onReady;
+    v.onerror = () => fin(false);
+
+    if (c.type === 'hls') {
+      if (window.Hls && window.Hls.isSupported() && !v.canPlayType('application/vnd.apple.mpegurl')) {
+        const h = new window.Hls({ maxBufferLength: 25 });
+        activeHls = h;
+        h.on(window.Hls.Events.ERROR, (_, data) => { if (data && data.fatal) fin(false); });
+        h.loadSource(c.url); h.attachMedia(v);
+      } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+        v.src = c.url; v.load();
+      } else fin(false);
+    } else {
+      v.src = c.url; v.load();
+    }
+  });
+}
+
+async function play(id, title, channel, startTime = 0) {
+  stopPlayback();
+  const token = ++playToken;
+  activeAbort = new AbortController();
+  const signal = activeAbort.signal;
+
+  cur = id;
+  if (title !== undefined) curTitle = title;
+  if (channel !== undefined) curChannel = channel;
+
+  $('home').style.display = 'none';
+  $('watch').style.display = '';
+  $('wt').textContent = curTitle || '';
+  $('wchan').textContent = curChannel || '';
+  $('wmsg').textContent = 'در حال دریافت استریم از پل…';
+  setOverlay(true, 'در حال دریافت لینک پخش…', 30);
+  renderUpNext(id);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  let pipedData = cachedPiped.id === id ? cachedPiped.data : null;
+  if (!pipedData) {
+    for (const api of PIPED_APIS) {
+      if (signal.aborted) return;
+      try {
+        const d = await fetchJson(api + '/streams/' + id, 14000, signal);
+        if (d && !d.error && (d.hls || (d.videoStreams && d.videoStreams.length))) {
+          pipedData = d;
+          cachedPiped = { id, data: d };
+          break;
+        }
+      } catch (_) {}
+    }
+  }
+  if (token !== playToken) return;
+
+  if (!pipedData) {
+    setOverlay(false);
+    $('wmsg').innerHTML = '<span>سرور استریم موقتاً این ویدیو را مسدود کرده است (محدودیت یوتیوب). ویدیوی دیگری امتحان کن یا دوباره بزن.</span><button class="btn btn-sm" onclick="play(cur,curTitle,curChannel)">تلاش مجدد</button>';
+    return;
+  }
+
+  if (!$('wt').textContent && pipedData.title) $('wt').textContent = pipedData.title;
+  if (!$('wchan').textContent && pipedData.uploader) $('wchan').textContent = pipedData.uploader;
+
+  const candidates = buildCandidates(pipedData, curQ);
+  setOverlay(true, 'در حال اتصال به استریم ویدیو…', 65);
+
+  const v = $('v'), a = $('au2');
+  let played = null;
+  for (const c of candidates) {
+    if (token !== playToken) return;
+    $('wmsg').textContent = 'در حال بارگذاری (' + c.label + ')…';
+    if (await attachMedia(c, v, a, token, startTime)) { played = c; break; }
+  }
+  if (token !== playToken) return;
+  setOverlay(false);
+
+  if (played) {
+    $('wmsg').textContent = 'در حال پخش • ' + played.label;
+    v.play().catch(() => { $('wmsg').textContent = 'برای شروع پخش روی ویدیو بزن.'; });
+  } else {
+    $('wmsg').innerHTML = '<span>پخش روی این دستگاه انجام نشد. مطمئن شوید کد جدید پل (stream) را Deploy کرده‌اید.</span><button class="btn btn-sm" onclick="play(cur,curTitle,curChannel)">تلاش مجدد</button>';
+  }
+}
+
+document.querySelectorAll('#qRow .q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nextQ = btn.getAttribute('data-q');
+    if (!nextQ || nextQ === curQ) return;
+    curQ = nextQ;
+    document.querySelectorAll('#qRow .q').forEach(b => b.classList.toggle('on', b.getAttribute('data-q') === curQ));
+    showToast('کیفیت روی ' + curQ + 'p تنظیم شد');
+    if (cur && $('watch').style.display !== 'none') play(cur, curTitle, curChannel, $('v').currentTime || 0);
+  });
+});
+
+function goHome() {
+  playToken++; stopPlayback(); setOverlay(false);
+  $('watch').style.display = 'none'; $('home').style.display = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function toggleTheater() {
+  const layout = $('watchLayout'), btn = $('theaterBtn');
+  const on = layout.classList.toggle('theater');
+  if (btn) btn.textContent = on ? 'حالت عادی' : 'حالت سینما';
+}
+
+loadTrend(1);
+</script>
+</body>
+</html>
